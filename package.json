@@ -1,6 +1,6 @@
 {
   "name": "li-grid",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lightweight Vue 3 data grid with server-side filtering, sorting, pagination, column toggling and translations.",
   "keywords": [
     "vue",
