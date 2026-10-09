@@ -96,11 +96,9 @@ npm run docs:dev   # run the docs site locally
 <a href="https://linktrust.pro/" title="LinkTrust"><img src="https://linktrust.pro/linktrust.svg" width="32" alt="LinkTrust"></a>
 
 ## Author
-
-Created and maintained by **[Denys Koronets](https://github.com/deniskoronets/)**.
+Created and maintained by **[Denys Koronets](https://deniskoronets.com)** (**[Github](https://github.com/deniskoronets/)**)
 
 ## Have a project? Hire me!
-
 Need a custom data grid, a Vue 3 app, or help integrating LiGrid into your product? I'm open to freelance and contract work.
 
 👉 Get in touch via **[GitHub](https://github.com/deniskoronets/)**.
