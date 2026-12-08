@@ -13,9 +13,9 @@ if (model.value == '') {
 </script>
 <template>
     <div>
-        <input type="number" :placeholder="translation.filterRangeFrom" v-model="model.from">
+        <input class="browser-default" type="number" :placeholder="translation.filterRangeFrom" v-model="model.from">
         &mdash;
-        <input type="number" :placeholder="translation.filterRangeTo" v-model="model.to">
+        <input class="browser-default" type="number" :placeholder="translation.filterRangeTo" v-model="model.to">
     </div>
 </template>
 <style lang="scss" scoped>

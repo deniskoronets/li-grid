@@ -8,5 +8,5 @@ const props = defineProps<{
 const model = defineModel();
 </script>
 <template>
-    <input type="text" :placeholder="translation.filterTextPartial" v-model="model">
+    <input class="browser-default" type="text" :placeholder="translation.filterTextPartial" v-model="model">
 </template>

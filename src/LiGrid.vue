@@ -178,7 +178,7 @@ defineExpose({
                 {{ translation.addFilter }}
                 <chevron-down></chevron-down>
 
-                <ul class="dropdown-content li-grid__filters-list">
+                <ul class="li-grid__dropdown-content li-grid__filters-list">
                     <li v-for="filter in config.filters" @click="addFilter(filter)">
                         {{ filter.label }} <small>({{ translation['filterLabel-' + filter.type] }})</small>
                     </li>
@@ -206,10 +206,10 @@ defineExpose({
                 {{ translation.columns }}
                 <chevron-down></chevron-down>
 
-                <ul class="dropdown-content li-grid__columns-list">
+                <ul class="li-grid__dropdown-content li-grid__columns-list">
                     <li v-for="(column, index) in config.columns" :key="index">
                         <label>
-                            <input type="checkbox" :checked="!hiddenColumns.has(index)" @change="toggleColumn(index)">
+                            <input type="checkbox" class="browser-default" :checked="!hiddenColumns.has(index)" @change="toggleColumn(index)">
                             {{ column.label }}
                         </label>
                     </li>

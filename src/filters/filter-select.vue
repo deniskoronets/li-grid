@@ -9,7 +9,7 @@ const props = defineProps<{
 const model = defineModel();
 </script>
 <template>
-    <select v-model="model">
+    <select class="browser-default" v-model="model">
         <option value="%EMPTY_VALUE%">{{ translation.filterSelectEmpty }}</option>
         <option v-for="item in filter.selectItems" :key="item.key" :value="item.key">
             {{ item.value }}

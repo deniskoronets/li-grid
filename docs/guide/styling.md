@@ -68,7 +68,7 @@ The grid sets `width: 100%` on itself. If you put it inside a flex or grid layou
 
 ## Fonts and isolation from your site's CSS
 
-The grid uses its own font and size, and resets common element styles inside `.li-grid` (margins and bullets on lists, table borders and backgrounds, button and input fonts, link colors). Your site's global CSS such as `table { ... }` or `ul { ... }` won't leak in.
+The grid uses its own font and size, and resets common element styles inside `.li-grid` (margins and bullets on lists, table borders and backgrounds, header alignment, button and input fonts and sizing, labels, checkboxes, link colors). Your site's global CSS such as `table { ... }` or `ul { ... }` won't leak in, and the grid looks the same on a plain page, with Bootstrap 4/5 or with Materialize (its form controls carry Materialize's `browser-default` class).
 
 To use your site's font instead:
 
@@ -137,7 +137,8 @@ A plain `tr { background: … }` rule colors the normal cells only. Sticky cells
 | Variable | Used for |
 |---|---|
 | `--li-grid-bg` | Sticky cell background |
-| `--li-grid-text` | Text color (dark theme only; light inherits from your page) |
+| `--li-grid-text` | Text color |
+| `--li-grid-placeholder` | Placeholder text in filter inputs |
 | `--li-grid-header-text` | Header text |
 | `--li-grid-border` | Table borders |
 | `--li-grid-row-hover` | Row hover background |

@@ -7,6 +7,7 @@
 
 @mixin light-theme {
     --li-grid-bg: #fff;
+    --li-grid-text: #24292e;
     --li-grid-header-text: #3a4752;
     --li-grid-border: #f1f1f4;
     --li-grid-row-hover: #f1f1f4;
@@ -29,8 +30,10 @@
     --li-grid-input-text: #212529;
     --li-grid-input-border: #ced4da;
     --li-grid-input-focus: #9aa4af;
+    --li-grid-placeholder: #6c757d;
 
     color-scheme: light;
+    color: var(--li-grid-text);
 }
 
 @mixin dark-theme {
@@ -58,6 +61,7 @@
     --li-grid-input-text: #dfdfd6;
     --li-grid-input-border: #3c3c44;
     --li-grid-input-focus: #6b6b75;
+    --li-grid-placeholder: #8b8b95;
 
     color-scheme: dark;
     color: var(--li-grid-text);
@@ -79,6 +83,11 @@
     white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.15s;
+
+    // Materialize paints any focused button teal (`button:focus`)
+    &:focus {
+        background-color: var(--li-grid-button-bg);
+    }
 
     &:hover {
         background-color: var(--li-grid-button-hover-bg);
@@ -115,14 +124,32 @@ $li-grid-compact-width: 640px;
     text-align: left;
     text-transform: none;
 
-    // Scoped reset: neutralize common site-wide element styles inside the grid.
+    // Scoped reset: neutralize common site-wide element styles inside the grid
+    // (checked against Bootstrap 4/5 reboot and Materialize 1.0).
     // Placed first so the component rules below (same or higher specificity) win over it.
+    // Form controls also carry Materialize's `browser-default` class: it opts them out of its
+    // input rules (up to 0,4,1 specificity on :focus) and of the JS select replacement.
     &, *, *::before, *::after {
         box-sizing: border-box;
     }
 
     p, label, ul, ol, li, table {
         margin: 0;
+    }
+
+    // Materialize: `label { font-size: .8rem; color: #9e9e9e }`
+    label {
+        font-size: inherit;
+        color: inherit;
+    }
+
+    // Browser and framework defaults differ (smaller / 80% / .875em, bold / bolder)
+    small {
+        font-size: 0.85em;
+    }
+
+    b, strong {
+        font-weight: bold;
     }
 
     ul, ol {
@@ -136,20 +163,23 @@ $li-grid-compact-width: 640px;
         font-size: inherit;
     }
 
-    tr {
+    thead, tbody, tr {
         border: 0;
         background: none;
     }
 
     th, td {
         border: 0;
+        border-radius: 0;
         background: none;
         font-size: inherit;
         vertical-align: middle;
     }
 
+    // Browsers center headers, Bootstrap and Materialize left-align them
     th {
         font-weight: bold;
+        text-align: left;
     }
 
     a {
@@ -164,6 +194,33 @@ $li-grid-compact-width: 640px;
         letter-spacing: inherit;
         text-transform: none;
         box-shadow: none;
+    }
+
+    // Undo framework input sizing (Materialize, Foundation, Milligram: full width, fixed height,
+    // appearance: none with a background caret, select { display: none })
+    input, select {
+        display: inline-block;
+        width: auto;
+        height: auto;
+        min-height: 0;
+        background-image: none;
+        appearance: auto;
+        transition: none;
+    }
+
+    input::placeholder {
+        color: var(--li-grid-placeholder);
+        opacity: 1;
+    }
+
+    // Materialize hides native checkboxes (`[type="checkbox"]:not(:checked)`), expecting its own markup
+    input[type=checkbox] {
+        position: static;
+        width: auto;
+        height: auto;
+        opacity: 1;
+        pointer-events: auto;
+        accent-color: auto;
     }
 
     // Shield the icons from host page resets like `svg { display: block }` or `.icon { ... }`
@@ -221,7 +278,7 @@ $li-grid-compact-width: 640px;
     &__dropdown {
         position: relative;
 
-        .dropdown-content {
+        .li-grid__dropdown-content {
             display: none;
             position: absolute;
             top: 100%;
@@ -245,7 +302,7 @@ $li-grid-compact-width: 640px;
             }
         }
 
-        &:hover .dropdown-content {
+        &:hover .li-grid__dropdown-content {
             display: block;
         }
     }
@@ -275,7 +332,8 @@ $li-grid-compact-width: 640px;
         padding-left: 0.5rem;
         border-left: 1px solid var(--li-grid-filter-separator);
 
-        input, select {
+        // Prefixed with .li-grid to outrank framework rules like `input[type=text]` regardless of load order
+        .li-grid & input, .li-grid & select {
             box-sizing: border-box;
             padding: 6px 12px;
             border: 1px solid var(--li-grid-input-border);
@@ -459,7 +517,7 @@ $li-grid-compact-width: 640px;
         }
     }
 
-    .li-grid__dropdown .dropdown-content {
+    .li-grid__dropdown .li-grid__dropdown-content {
         max-width: calc(100cqw - 2rem);
         max-height: 60vh;
         overflow-y: auto;
